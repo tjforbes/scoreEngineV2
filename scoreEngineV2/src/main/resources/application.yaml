@@ -1,0 +1,45 @@
+spring:
+  main:
+    web-application-type: servlet
+
+server:
+  port: 8080
+
+connections:
+  chrt-dist-tracking-proto:
+    jdbc-url: "jdbc:sqlserver://KVHSQLNGCNP01.viha.ca:55948;databaseName=chrtDistTrackingProto;encrypt=true;trustServerCertificate=true"
+    username: "fhirdb_sa"
+    password-env: "CLD_CHRT_DB_PASSWORD"
+    pool:
+      maximum-pool-size: 4
+      minimum-idle: 0
+
+  excl-recon:
+    jdbc-url: "jdbc:sqlserver://KVHIHVRMSQLPV2.viha.ca:55948;databaseName=EXCL_Recon;encrypt=true;trustServerCertificate=true"
+    username: "ie_user"
+    password-env: "CLD_EXCL_DB_PASSWORD"
+    pool:
+      maximum-pool-size: 4
+      minimum-idle: 0
+
+pdf:
+  share-root: "C:/data"
+  file-name-pattern: "(?i)^p3034-(\\d+)\\.pdf$"
+
+poppler:
+  pdftotext-path: "C:/Users/jforbes/Downloads/poppler-25.11.0/Library/bin/pdftotext.exe"
+
+cld:
+  v2:
+    target-goal-elements: 10
+    require-patient-identity: true
+    mrn-pattern: "(?i)\\bMRN\\b\\s*[:：#]?\\s*([0-9]{6,12})"
+
+    # UPDATED: allow hyphenated/spaced PHNs like '9082-143-896' and capture for normalization [1](https://healthbc-my.sharepoint.com/personal/john_forbes_islandhealth_ca/Documents/Microsoft%20Copilot%20Chat%20Files/p3034-528340342.pdf)[2](https://healthbc-my.sharepoint.com/personal/john_forbes_islandhealth_ca/Documents/Microsoft%20Copilot%20Chat%20Files/p3034-528340342.pdf?web=1)
+    phn-pattern: "(?i)\\bPHN\\b\\s*[:：#]?\\s*([0-9][0-9\\-\\s]{7,20})"
+
+    value-window-lines: 1
+
+logging:
+  level:
+    ca.islandhealth.cldscoringv2: INFO
